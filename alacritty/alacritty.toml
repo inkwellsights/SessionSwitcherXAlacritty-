@@ -1,0 +1,44 @@
+# Alacritty config — make copy/paste behave like Git Bash / mintty.
+# Created 2026-06-30: stock Alacritty has no Ctrl+Insert binding, and Shift+Insert
+# defaults to PasteSelection (X11 primary selection, which doesn't exist on Windows),
+# so paste felt broken. These bindings give mintty parity. Alacritty live-reloads
+# this file, so saving it should take effect without a restart.
+
+[selection]
+save_to_clipboard = true   # selecting text auto-copies to the clipboard (mintty copy-on-select feel)
+
+[[keyboard.bindings]]
+key = "Insert"
+mods = "Control"
+action = "Copy"            # Ctrl+Insert  -> copy selection  (mintty parity)
+
+[[keyboard.bindings]]
+key = "Insert"
+mods = "Shift"
+action = "Paste"           # Shift+Insert -> paste clipboard  (mintty parity)
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"            # Ctrl+Shift+C -> copy
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "Paste"           # Ctrl+Shift+V -> paste
+
+# Shift+Enter -> insert a newline in the Claude Code prompt (like Git Bash), instead
+# of submitting. It sends LF (0x0A) = the same byte as Claude Code's default newline
+# key Ctrl+J, so the prompt adds a line. (Enter still sends CR = submit; Ctrl+Enter
+# also still works.)
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Shift"
+chars = "\n"
+
+# Numpad Enter -> SUBMIT (send CR), like the main Enter. Alacritty's stock default
+# sends LF (= Ctrl+J) for NumpadEnter, which Claude Code reads as a newline; this
+# forces it back to submit.
+[[keyboard.bindings]]
+key = "NumpadEnter"
+chars = "\r"
