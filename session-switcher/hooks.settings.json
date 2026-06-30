@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/session-start.ps1\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SID=$(sed -n 's/.*\"session_id\":\"\\([^\"]*\\)\".*/\\1/p'); [ -n \"$SID\" ] && rm -f \"$USERPROFILE/.claude/session-windows/$SID.json\" \"$USERPROFILE/.claude/session-windows/$SID.status\" \"$USERPROFILE/.claude/session-windows/$SID.snippet\" 2>/dev/null; true"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/prompt-submit.ps1\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/notify-done.ps1\""
+          }
+        ]
+      }
+    ]
+  }
+}

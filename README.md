@@ -1,11 +1,12 @@
-# dotfiles
+# SessionSwitcher × Alacritty
 
-Personal machine setup. Clone on a new computer and run the installers.
+Windows setup for running Claude Code in **Alacritty** with a global **Alt+`** session
+switcher. Clone on a new machine and follow each folder's steps.
 
-## Alacritty (Windows) — Claude Code terminal
+## `alacritty/` — terminal config
 
-`alacritty/alacritty.toml` configures Alacritty to match Git Bash/mintty habits and
-give Claude Code the right Enter behavior:
+`alacritty/alacritty.toml` matches Git Bash/mintty habits and gives Claude Code the
+right Enter behavior:
 
 | Keys | Action |
 | --- | --- |
@@ -16,15 +17,16 @@ give Claude Code the right Enter behavior:
 | `Enter` / `NumpadEnter` | submit (sends CR) |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | copy / paste |
 
-**Why Alacritty:** it's a ConPTY terminal, so hold-mode `/voice` works across
-concurrent Claude Code sessions (mintty glitches it); it's stable; and it's one OS
-window per session, so one crash can't take down the others.
+**Why Alacritty:** it's a ConPTY terminal, so hold-mode `/voice` works across concurrent
+Claude Code sessions (mintty glitches it); it's stable; and it's one OS window per
+session, so one crash can't take down the others.
 
-### Install
+**Install:** run `.\install.ps1` (copies the config to `%APPDATA%\alacritty\`), then open
+a **new** Alacritty window (config is read at startup).
 
-```powershell
-.\install.ps1
-```
+## `session-switcher/` — the Alt+` picker
 
-Or copy `alacritty/alacritty.toml` to `%APPDATA%\alacritty\alacritty.toml` manually.
-Alacritty reads its config at window startup, so **open a new window** afterward.
+Global hotkey that lists active Claude sessions by live terminal-window title and
+switches to the chosen window. Supports mintty + Alacritty (one window per session).
+See [`session-switcher/SETUP.md`](session-switcher/SETUP.md) for full install steps
+(copy scripts to `~/.claude/hooks/`, merge `hooks.settings.json`, run the installers).
